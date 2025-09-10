@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Delight - Restaurant Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .management-section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .menu-section {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        h2 {
+            color: #6a11cb;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #6a11cb;
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5809b5 0%, #1c64e0 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            margin-left: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .btn-danger {
+            background: #ff4757;
+            color: white;
+            margin-left: 10px;
+        }
+        
+        .btn-danger:hover {
+            background: #ff2e43;
+        }
+        
+        .btn-success {
+            background: #2ed573;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #25c164;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .item-header {
+            padding: 15px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+        
+        .item-name {
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .item-type {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .item-body {
+            padding: 15px;
+        }
+        
+        .item-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .item-price {
+            font-weight: 700;
+            color: #6a11cb;
+            font-size: 18px;
+        }
+        
+        .cart-section {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .cart-items {
+            margin: 20px 0;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .cart-total {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: right;
+            margin-top: 20px;
+            color: #6a11cb;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 6px;
+            background: #4cd137;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateX(100%);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid #6a11cb;
+            color: #6a11cb;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Café Delight</h1>
+            <p class="description">Delicious food and excellent service</p>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="menu">Menu</div>
+            <div class="tab" data-tab="management">Manage Items</div>
+            <div class="tab" data-tab="cart">Cart & Checkout</div>
+        </div>
+        
+        <div class="tab-content active" id="menu-tab">
+            <div class="menu-section">
+                <h2>Our Menu</h2>
+                <div class="menu-items" id="menu-items-container">
+                    <!-- Menu items will be displayed here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="management-tab">
+            <div class="management-section">
+                <h2>Menu Management</h2>
+                <form id="item-form">
+                    <input type="hidden" id="item-id">
+                    <div class="form-group">
+                        <label for="name">Item Name</label>
+                        <input type="text" id="name" required placeholder="Enter item name">
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Item Type</label>
+                        <select id="type" required>
+                            <option value="">Select type</option>
+                            <option value="Appetizer">Appetizer</option>
+                            <option value="Main Course">Main Course</option>
+                            <option value="Dessert">Dessert</option>
+                            <option value="Beverage">Beverage</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" required placeholder="Enter item description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="cost">Cost ($)</label>
+                        <input type="number" id="cost" required min="0" step="0.01" placeholder="Enter item cost">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Item</button>
+                    <button type="button" id="cancel-edit" class="btn btn-secondary">Cancel</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="cart-tab">
+            <div class="cart-section">
+                <h2>Your Order</h2>
+                <div class="cart-items" id="cart-items-container">
+                    <!-- Cart items will be displayed here -->
+                </div>
+                <div class="cart-total" id="cart-total">
+                    Total: $0.00
+                </div>
+                <button class="btn btn-success checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Café Delight &copy; 2023 | Restaurant Management System</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">Item added to menu!</div>
+
+    <script>
+        // Sample menu items
+        const sampleMenuItems = [
+            { id: 1, name: "Margherita Pizza", type: "Main Course", description: "Classic pizza with tomato sauce, mozzarella, and fresh basil", cost: 12.99 },
+            { id: 2, name: "Caesar Salad", type: "Appetizer", description: "Fresh romaine lettuce with Caesar dressing, croutons, and parmesan", cost: 8.99 },
+            { id: 3, name: "Chocolate Cake", type: "Dessert", description: "Rich chocolate cake with chocolate frosting", cost: 6.99 },
+            { id: 4, name: "Iced Coffee", type: "Beverage", description: "Chilled coffee with cream and sugar", cost: 4.99 },
+            { id: 5, name: "Grilled Salmon", type: "Main Course", description: "Fresh salmon fillet grilled to perfection with herbs", cost: 18.99 }
+        ];
+
+        // DOM elements
+        const itemForm = document.getElementById('item-form');
+        const menuItemsContainer = document.getElementById('menu-items-container');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotal = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const cancelEditBtn = document.getElementById('cancel-edit');
+        const notification = document.getElementById('notification');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        // Initialize the application
+        function init() {
+            // Load menu items from localStorage or use sample data
+            if (!localStorage.getItem('menuItems')) {
+                localStorage.setItem('menuItems', JSON.stringify(sampleMenuItems));
+            }
+            
+            // Initialize empty cart if not exists
+            if (!localStorage.getItem('cart')) {
+                localStorage.setItem('cart', JSON.stringify([]));
+            }
+            
+            displayMenuItems();
+            displayCartItems();
+            setupEventListeners();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            itemForm.addEventListener('submit', saveMenuItem);
+            cancelEditBtn.addEventListener('click', resetForm);
+            checkoutBtn.addEventListener('click', checkout);
+            
+            // Tab navigation
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.dataset.tab;
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Show corresponding content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === `${tabId}-tab`) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+        }
+
+        // Display all menu items
+        function displayMenuItems() {
+            const menuItems = getMenuItems();
+            menuItemsContainer.innerHTML = '';
+            
+            if (menuItems.length === 0) {
+                menuItemsContainer.innerHTML = '<p class="no-items">No menu items found. Add your first item!</p>';
+                return;
+            }
+            
+            menuItems.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'menu-item';
+                itemElement.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-type">${item.type}</div>
+                    </div>
+                    <div class="item-body">
+                        <div class="item-description">${item.description}</div>
+                    </div>
+                    <div class="item-footer">
+                        <div class="item-price">$${item.cost.toFixed(2)}</div>
+                        <div class="item-actions">
+                            <button class="btn btn-primary add-to-cart-btn" data-id="${item.id}">Add to Cart</button>
+                            <button class="btn btn-secondary edit-item-btn" data-id="${item.id}">Edit</button>
+                            <button class="btn btn-danger delete-item-btn" data-id="${item.id}">Delete</button>
+                        </div>
+                    </div>
+                `;
+                menuItemsContainer.appendChild(itemElement);
+            });
+            
+            // Add event listeners to buttons
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => addToCart(e.target.dataset.id));
+            });
+            
+            document.querySelectorAll('.edit-item-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => editMenuItem(e.target.dataset.id));
+            });
+            
+            document.querySelectorAll('.delete-item-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => deleteMenuItem(e.target.dataset.id));
+            });
+        }
+
+        // Display cart items
+        function displayCartItems() {
+            const cart = getCart();
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="no-items">Your cart is empty. Add some items!</p>';
+                cartTotal.textContent = 'Total: $0.00';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.cost * item.quantity;
+                total += itemTotal;
+                
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                cartItemElement.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-price">$${item.cost.toFixed(2)}</div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn decrease-btn" data-id="${item.id}">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="quantity-btn increase-btn" data-id="${item.id}">+</button>
+                        <button class="btn btn-danger remove-btn" data-id="${item.id}">Remove</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItemElement);
+            });
+            
+            cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+            
+            // Add event listeners to cart buttons
+            document.querySelectorAll('.increase-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => updateCartItemQuantity(e.target.dataset.id, 1));
+            });
+            
+            document.querySelectorAll('.decrease-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => updateCartItemQuantity(e.target.dataset.id, -1));
+            });
+            
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => removeFromCart(e.target.dataset.id));
+            });
+        }
+
+        // Get all menu items from localStorage
+        function getMenuItems() {
+            return JSON.parse(localStorage.getItem('menuItems')) || [];
+        }
+
+        // Get cart from localStorage
+        function getCart() {
+            return JSON.parse(localStorage.getItem('cart')) || [];
+        }
+
+        // Save a new menu item or update an existing one
+        function saveMenuItem(e) {
+            e.preventDefault();
+            
+            const itemId = document.getElementById('item-id').value;
+            const name = document.getElementById('name').value;
+            const type = document.getElementById('type').value;
+            const description = document.getElementById('description').value;
+            const cost = parseFloat(document.getElementById('cost').value);
+            
+            const menuItems = getMenuItems();
+            
+            if (itemId) {
+                // Update existing item
+                const index = menuItems.findIndex(item => item.id === parseInt(itemId));
+                if (index !== -1) {
+                    menuItems[index] = { id: parseInt(itemId), name, type, description, cost };
+                    showNotification('Menu item updated successfully!');
+                }
+            } else {
+                // Add new item
+                const newId = menuItems.length > 0 ? Math.max(...menuItems.map(i => i.id)) + 1 : 1;
+                menuItems.push({ id: newId, name, type, description, cost });
+                showNotification('Menu item added successfully!');
+            }
+            
+            localStorage.setItem('menuItems', JSON.stringify(menuItems));
+            resetForm();
+            displayMenuItems();
+            
+            // Switch to menu tab
+            tabs.forEach(t => t.classList.remove('active'));
+            document.querySelector('[data-tab="menu"]').classList.add('active');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+                if (content.id === 'menu-tab') {
+                    content.classList.add('active');
+                }
+            });
+        }
+
+        // Edit a menu item
+        function editMenuItem(id) {
+            const menuItems = getMenuItems();
+            const item = menuItems.find(item => item.id === parseInt(id));
+            
+            if (item) {
+                document.getElementById('item-id').value = item.id;
+                document.getElementById('name').value = item.name;
+                document.getElementById('type').value = item.type;
+                document.getElementById('description').value = item.description;
+                document.getElementById('cost').value = item.cost;
+                
+                // Switch to management tab
+                tabs.forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-tab="management"]').classList.add('active');
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === 'management-tab') {
+                        content.classList.add('active');
+                    }
+                });
+            }
+        }
+
+        // Delete a menu item
+        function deleteMenuItem(id) {
+            if (confirm('Are you sure you want to delete this menu item?')) {
+                const menuItems = getMenuItems();
+                const filteredItems = menuItems.filter(item => item.id !== parseInt(id));
+                localStorage.setItem('menuItems', JSON.stringify(filteredItems));
+                displayMenuItems();
+                showNotification('Menu item deleted successfully!');
+            }
+        }
+
+        // Add item to cart
+        function addToCart(id) {
+            const menuItems = getMenuItems();
+            const cart = getCart();
+            const item = menuItems.find(item => item.id === parseInt(id));
+            
+            if (item) {
+                // Check if item already in cart
+                const existingItem = cart.find(cartItem => cartItem.id === item.id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ ...item, quantity: 1 });
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                displayCartItems();
+                showNotification('Item added to cart!');
+                
+                // Switch to cart tab
+                tabs.forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-tab="cart"]').classList.add('active');
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === 'cart-tab') {
+                        content.classList.add('active');
+                    }
+                });
+            }
+        }
+
+        // Update cart item quantity
+        function updateCartItemQuantity(id, change) {
+            const cart = getCart();
+            const item = cart.find(item => item.id === parseInt(id));
+            
+            if (item) {
+                item.quantity += change;
+                
+                // Remove item if quantity is 0 or less
+                if (item.quantity <= 0) {
+                    const filteredCart = cart.filter(cartItem => cartItem.id !== parseInt(id));
+                    localStorage.setItem('cart', JSON.stringify(filteredCart));
+                } else {
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                }
+                
+                displayCartItems();
+            }
+        }
+
+        // Remove item from cart
+        function removeFromCart(id) {
+            const cart = getCart();
+            const filteredCart = cart.filter(item => item.id !== parseInt(id));
+            localStorage.setItem('cart', JSON.stringify(filteredCart));
+            displayCartItems();
+            showNotification('Item removed from cart!');
+        }
+
+        // Checkout process
+        function checkout() {
+            const cart = getCart();
+            
+            if (cart.length === 0) {
+                alert('Your cart is empty. Add some items before checkout!');
+                return;
+            }
+            
+            // Calculate total
+            const total = cart.reduce((sum, item) => sum + (item.cost * item.quantity), 0);
+            
+            // In a real application, this would process payment
+            alert(`Thank you for your order! Your total is $${total.toFixed(2)}. This would process payment in a real application.`);
+            
+            // Clear cart
+            localStorage.setItem('cart', JSON.stringify([]));
+            displayCartItems();
+            showNotification('Order placed successfully!');
+        }
+
+        // Reset the form
+        function resetForm() {
+            document.getElementById('item-id').value = '';
+            itemForm.reset();
+        }
+
+        // Show notification
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the app when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
